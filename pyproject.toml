@@ -1,0 +1,10 @@
+[project]
+name = "comfyui-profileplus"
+version = "0.1.0"
+description = "Low-overhead node profiling and targeted operator traces for ComfyUI"
+requires-python = ">=3.10"
+dependencies = ["psutil>=5.9", "rich>=13.0"]
+
+[tool.comfy]
+DisplayName = "ComfyUI ProfilePlus"
+Icon = "📊"
