@@ -23,6 +23,18 @@ performance_module = load("profileplus_performance", "analysis/performance.py")
 store_module = load("profileplus_store", "storage/sqlite_store.py")
 
 
+class PackageLayoutTests(unittest.TestCase):
+    def test_integration_package_matches_root_imports(self):
+        init_text = (ROOT / "__init__.py").read_text(encoding="utf-8")
+        self.assertIn("from .integration.bootstrap import", init_text)
+        self.assertIn("from .integration.progress_adapter import", init_text)
+        self.assertTrue((ROOT / "integration").is_dir())
+        self.assertFalse((ROOT / "intergration").exists())
+        self.assertTrue((ROOT / "integration" / "__init__.py").is_file())
+        self.assertTrue((ROOT / "integration" / "bootstrap.py").is_file())
+        self.assertTrue((ROOT / "integration" / "progress_adapter.py").is_file())
+
+
 class ConfigTests(unittest.TestCase):
     def test_environment_config(self):
         old = os.environ.get("PROFILEPLUS_MODE")
